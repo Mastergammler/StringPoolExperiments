@@ -2,11 +2,13 @@
 #define STRING_INTERNAL
 
 #include "../alloc/module.h"
+#include "../misc/module.h"
 #include "module.h"
 #include "types.h"
 
 #include <assert.h>
 #include <ctype.h>
+#include <inttypes.h>
 #include <math.h>
 #include <stdarg.h>
 #include <stdint.h>
@@ -56,10 +58,6 @@ extern "C"
     extern StringMemory* StrMem;
     static FmtArgBufferStore FmtArgBuffers;
 
-    int clamp(int value, int min, int max);
-    int clamp_max(int value, int ceilingEx);
-    int clamp_min(int value, int floorInc);
-
     StrSplitResult string_split_last(str src, char splitAt, StrSplitOpt opt);
 
     str string_alloc(StrPoolOptions opt, const char* cstr, int len);
@@ -99,6 +97,7 @@ extern "C"
     bool str_equals_options(str a, str b, StrCompareOptions opt);
     bool str_ends_with_options(str cmp, str ending, StrCompareOptions opt);
     bool str_starts_with_options(str cmp, str start, StrCompareOptions opt);
+    bool str_matches_any_options(char c, str matchList, StrCompareOptions opt);
 
     uint64_t memory_size(StrPoolOptions opt, uint64_t charCount);
     int finalize_str(StrPoolOptions opt, char* strStart, uint64_t charCount);

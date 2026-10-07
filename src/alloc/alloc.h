@@ -21,6 +21,6 @@ typedef struct
 #define MEM_REVERT(size) MglibcAllocCtx->revert_fn(MglibcAllocCtx->alloc, size)
 #endif
 
-static AllocContext* MglibcAllocCtx;
+extern AllocContext* MglibcAllocCtx;
 
 #endif // MGLIBC_ALLOC

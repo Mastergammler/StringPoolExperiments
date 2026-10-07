@@ -1,5 +1,7 @@
 #include "module.h"
 
+AllocContext* MglibcAllocCtx;
+
 void arena_init(Arena* arena, uint64_t capacity)
 {
     arena->cursor = 0;

@@ -76,6 +76,8 @@ extern "C"
     bool str_ends_with_opt(str a, str ending, StrCompareOptions opt);
     bool str_starts_with(str a, str start);
     bool str_starts_with_opt(str a, str start, StrCompareOptions opt);
+    bool str_matches_any(char c, str list);
+    bool str_matches_any_opt(char c, str list, StrCompareOptions opt);
 
 #ifdef __cplusplus
 }

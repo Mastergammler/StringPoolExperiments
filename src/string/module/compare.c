@@ -44,3 +44,18 @@ bool str_ends_with_options(str cmp, str ending, StrCompareOptions opt)
     const char* cmpPos = cmp.chars + cmp.len - ending.len;
     return cmp_from_ptr(cmpPos, ending.chars, ending.len, opt.case_insensitive);
 }
+
+bool str_matches_any_options(char c, str matchList, StrCompareOptions opt)
+{
+    char matchCh = opt.case_insensitive ? tolower(c) : c;
+
+    for (int i = 0; i < matchList.len; i++)
+    {
+        char candidate = opt.case_insensitive ? tolower(matchList.chars[i])
+                                              : matchList.chars[i];
+
+        if (matchCh == candidate) return true;
+    }
+
+    return false;
+}

@@ -172,8 +172,8 @@ str str_fmt_b(bool boolean)
  * pass 0 to keep the default places
  * else we'll pad zeros
  */
-[[deprecated("use write_n instead")]]
-str str_fmt_i(int num, int places)
+__attribute__((deprecated("use write_n instead"))) str str_fmt_i(int num,
+                                                                 int places)
 {
     IntFormat fmt = {.value = num, .places = places};
     return write_int((StrPoolOptions){StrMem->default_pool}, &fmt.header);
@@ -197,6 +197,16 @@ str str_fmt_str(str string)
 bool str_equals(str a, str b)
 {
     return str_equals_options(a, b, (StrCompareOptions){false});
+}
+
+bool str_matches_any(char c, str list)
+{
+    return str_matches_any_options(c, list, (StrCompareOptions){false});
+}
+
+bool str_matches_any_opt(char c, str list, StrCompareOptions opt)
+{
+    return str_matches_any_options(c, list, opt);
 }
 
 bool str_equals_opt(str a, str b, StrCompareOptions opt)
