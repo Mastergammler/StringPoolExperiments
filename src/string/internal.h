@@ -37,7 +37,9 @@ static const char HEX_DIGITS[] = "0123456789abcdef";
  */
 #define POOL(index)                                                            \
     ({                                                                         \
-        ASSERT(index < StrMem->pool_count, "Index out of range: %i/%i", index, \
+        ASSERT(index < StrMem->pool_count,                                     \
+               "Index out of range: %i/%i",                                    \
+               index,                                                          \
                StrMem->pool_count);                                            \
         &StrMem->pools[index];                                                 \
     })
@@ -64,6 +66,13 @@ extern "C"
     str string_join(StrPoolOptions opt, str* strings, int count, str delim);
     void string_append(StrPoolOptions opt, str* src, str extension);
     str str_repeat(StrPoolOptions opt, str src, int num);
+
+    StrOpErr str_override_char(str text,
+                               char target,
+                               char replacement,
+                               int replaceCount);
+    str str_replace_char_n(
+        StrPoolOptions opt, str text, char target, str replacement, int n);
 
     void debug_print_pool(StrPool pool, int stride);
     void pool_init(StrPool* pool, uint64_t size);

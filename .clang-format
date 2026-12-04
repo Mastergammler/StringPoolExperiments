@@ -1,7 +1,11 @@
 IndentWidth: 4
 
+BinPackArguments: false
+BinPackParameters: false
+
 BreakBeforeBraces: Allman
 AllowShortIfStatementsOnASingleLine: true
 AllowShortLoopsOnASingleLine: false
 AllowShortFunctionsOnASingleLine: None   
 PointerAlignment: Left
+

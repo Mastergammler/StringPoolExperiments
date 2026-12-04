@@ -22,8 +22,8 @@
 extern "C"
 {
 #endif
-    void str_pool_prepare(AllocContext ctx, StringMemory* memory,
-                          uint8_t poolCount);
+    void
+    str_pool_prepare(AllocContext ctx, StringMemory* memory, uint8_t poolCount);
     void str_pool_finalize(AllocContext ctx);
     void str_pool_define(uint8_t index, uint64_t size, StrPoolInitOptions opt);
     void str_pool_reset(StrPoolOptions opt);
@@ -43,13 +43,25 @@ extern "C"
     str str_join(str* strings, int count, str delim);
     str str_join_opt(StrPoolOptions opt, str* strings, int count, str delim);
     str str_joinc(str* strings, int count, const char* delim);
-    str str_joinc_opt(StrPoolOptions opt, str* strings, int count,
+    str str_joinc_opt(StrPoolOptions opt,
+                      str* strings,
+                      int count,
                       const char* delim);
     void str_append(str* src, str extension);
     void str_append_opt(StrPoolOptions opt, str* src, str extension);
     void str_appendc(str* src, const char* extension);
     void str_print(str string, ...);
     void str_printc(const char* cstr, ...);
+
+    StrOpErr str_override_ch(str text, char target, char replacement);
+    StrOpErr
+    str_override_chn(str text, char target, char replacement, int replaceCount);
+    str str_replchn_opt(
+        StrPoolOptions opt, str text, char target, str replacement, int n);
+    str
+    str_replch_opt(StrPoolOptions opt, str text, char target, str replacement);
+    str str_replchn(str text, char target, str replacement, int n);
+    str str_replch(str text, char target, str replacement);
 
     const char* str_cstr(str str);
     const char* str_cstr_opt(StrPoolOptions opt, str str);

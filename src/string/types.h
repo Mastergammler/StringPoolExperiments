@@ -29,6 +29,13 @@ typedef enum
     FMT_count
 } HeaderType;
 
+typedef enum
+{
+    STRE_OK,
+    STRE_NOT_MODIFYABLE,
+    STRE_count
+} StrOpErr;
+
 typedef struct
 {
     const char* chars;

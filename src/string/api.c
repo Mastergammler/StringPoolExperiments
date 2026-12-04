@@ -8,7 +8,9 @@
  */
 const char* str_cstr(str str)
 {
-    ASSERT(str.chars, "String is not valid: %p :: len %i", (void*)str.chars,
+    ASSERT(str.chars,
+           "String is not valid: %p :: len %i",
+           (void*)str.chars,
            str.len);
 
     if (str.null_terminated) return str.chars;
@@ -51,8 +53,8 @@ void str_printc(const char* cstr, ...)
 
 str str_alloc(const char* cstr)
 {
-    return string_alloc((StrPoolOptions){StrMem->default_pool}, cstr,
-                        strlen(cstr));
+    return string_alloc(
+        (StrPoolOptions){StrMem->default_pool}, cstr, strlen(cstr));
 }
 
 str str_allocn(const char* cstr, int len)
@@ -105,8 +107,8 @@ StrSplitResult str_split_last(str src, char splitAt)
 
 str str_join(str* strings, int count, str delim)
 {
-    return string_join((StrPoolOptions){StrMem->default_pool}, strings, count,
-                       delim);
+    return string_join(
+        (StrPoolOptions){StrMem->default_pool}, strings, count, delim);
 }
 str str_join_opt(StrPoolOptions opt, str* strings, int count, str delim)
 {
@@ -114,11 +116,15 @@ str str_join_opt(StrPoolOptions opt, str* strings, int count, str delim)
 }
 str str_joinc(str* strings, int count, const char* delim)
 {
-    return string_join((StrPoolOptions){StrMem->default_pool}, strings, count,
+    return string_join((StrPoolOptions){StrMem->default_pool},
+                       strings,
+                       count,
                        str_static(delim));
 }
 
-str str_joinc_opt(StrPoolOptions opt, str* strings, int count,
+str str_joinc_opt(StrPoolOptions opt,
+                  str* strings,
+                  int count,
                   const char* delim)
 {
     return string_join(opt, strings, count, str_static(delim));
@@ -126,8 +132,8 @@ str str_joinc_opt(StrPoolOptions opt, str* strings, int count,
 
 void str_appendc(str* src, const char* extension)
 {
-    string_append((StrPoolOptions){StrMem->default_pool}, src,
-                  str_static(extension));
+    string_append(
+        (StrPoolOptions){StrMem->default_pool}, src, str_static(extension));
 }
 
 // TODO: it would be good if i could validate that the char is static
@@ -192,6 +198,43 @@ str str_fmt_str(str string)
 {
     StrFormat fmt = {.value = string};
     return write_str((StrPoolOptions){StrMem->default_pool}, &fmt.header);
+}
+
+StrOpErr str_override_ch(str text, char target, char replacement)
+{
+    // negative values = all
+    return str_override_char(text, target, replacement, -1);
+}
+
+StrOpErr
+str_override_chn(str text, char target, char replacement, int replaceCount)
+{
+    return str_override_char(text, target, replacement, replaceCount);
+}
+
+str str_replchn_opt(
+    StrPoolOptions opt, str text, char target, str replacement, int n)
+{
+    return str_replace_char_n(opt, text, target, replacement, n);
+}
+
+str str_replch_opt(StrPoolOptions opt, str text, char target, str replacement)
+{
+    // negative values = all
+    return str_replace_char_n(opt, text, target, replacement, -1);
+}
+
+str str_replchn(str text, char target, str replacement, int n)
+{
+    return str_replace_char_n(
+        (StrPoolOptions){StrMem->default_pool}, text, target, replacement, n);
+}
+
+str str_replch(str text, char target, str replacement)
+{
+    // negative values = all
+    return str_replace_char_n(
+        (StrPoolOptions){StrMem->default_pool}, text, target, replacement, -1);
 }
 
 bool str_equals(str a, str b)

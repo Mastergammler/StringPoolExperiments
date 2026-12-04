@@ -1,5 +1,84 @@
 #include "../internal.h"
 
+/*
+ * Will actually change the chars in the source buffer
+ * Use with caution!
+ */
+StrOpErr
+str_override_char(str text, char target, char replacement, int replaceCount)
+{
+    if (text.is_static || text.is_slice) return STRE_NOT_MODIFYABLE;
+    if (replaceCount == 0) return STRE_OK;
+
+    char* textSrc = (char*)text.chars;
+    bool restrictRepl = replaceCount < 0 ? false : true;
+
+    int counted = 0;
+    for (int i = 0; i < text.len; i++)
+    {
+        if (restrictRepl && counted >= replaceCount) break;
+
+        if (textSrc[i] == target)
+        {
+            textSrc[i] = replacement;
+            counted++;
+        }
+    }
+
+    return STRE_OK;
+}
+
+/*
+ * Will actually copy all parts of the string, and create a new string with
+ * the replacements in them
+ */
+str str_replace_char_n(
+    StrPoolOptions opt, str text, char target, str replacement, int n)
+{
+    if (n == 0) return text;
+    bool restrictRepl = n < 0 ? false : true;
+
+    char* mem = pool_use(opt, 0);
+    int len = 0;
+
+    int counted = 0;
+    int sectionStart = 0;
+    for (int i = 0; i < text.len; i++)
+    {
+        if (restrictRepl && counted >= n) break;
+
+        if (text.chars[i] == target)
+        {
+            int srcSecLen = i - sectionStart;
+            int totalSecLen = srcSecLen + replacement.len;
+            char* sectionMem = pool_use(opt, totalSecLen);
+            memcpy(sectionMem, &text.chars[sectionStart], srcSecLen);
+            memcpy(sectionMem + srcSecLen, replacement.chars, replacement.len);
+
+            // next section starts after the char we just replaced
+            // char is skipped
+            sectionStart = i + 1;
+            counted++;
+            len += totalSecLen;
+        }
+    }
+
+    // we need to add in the last section, form the last replacement to
+    // the end of the source string
+    int endSectionLen = text.len - sectionStart;
+    len += endSectionLen;
+
+    if (endSectionLen > 0)
+    {
+        char* endSecMem = pool_use(opt, endSectionLen);
+        memcpy(endSecMem, &text.chars[sectionStart], endSectionLen);
+    }
+
+    len += finalize_str(opt, mem, len);
+
+    return (str){mem, len, !POOL(opt.pool_idx)->neglect_null_termination};
+}
+
 str str_sub(str parent, int from, int toExclusive)
 {
     if (from > toExclusive)
